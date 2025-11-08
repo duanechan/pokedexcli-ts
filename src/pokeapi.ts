@@ -1,4 +1,4 @@
-import { Cache } from "./pokecache";
+import { Cache } from "./pokecache.js";
 
 export class PokeAPI {
     private static readonly baseURL = "https://pokeapi.co/api/v2";
@@ -36,11 +36,6 @@ export class PokeAPI {
         return response.json();
     }
 }
-
-export type Result = {
-    name: string;
-    url: string;
-};
 
 export type ShallowLocations = {
   count: number

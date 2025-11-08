@@ -3,6 +3,8 @@ import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
 import { commandMap } from "./command_map.js";
 import { commandMapb } from "./command_mapb.js";
+import { commandExplore } from "./command_explore.js";
+import { commandClear } from "./command_clear.js";
 
 /**
  * Returns the pre-defined map of commands in the Pokedex CLI.
@@ -11,6 +13,16 @@ import { commandMapb } from "./command_mapb.js";
  */
 export function getCommands(): Record<string, CLICommand> {
     return {
+        clear: {
+            name: "clear",
+            description: "Clear Pokedex screen",
+            callback: commandClear,
+        },
+        explore: {
+            name: "explore <name|id>",
+            description: "Explore a location by name or id",
+            callback: commandExplore,
+        },
         map: {
             name: "map",
             description: "Display next 20 locations",

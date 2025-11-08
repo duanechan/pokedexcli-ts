@@ -31,7 +31,7 @@ export function startREPL() {
         if (command === undefined) {
             console.log("Unknown command");
         } else {
-            await command.callback(state);
+            await command.callback(state, ...args.slice(1));
         }
 
         state.rl.prompt();
