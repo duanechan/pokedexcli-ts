@@ -1,4 +1,4 @@
-import { createInterface } from "node:readline";
+import { initState } from "./state.js";
 
 /**
  * Cleans the user input by trimming, lowercasing the
@@ -16,20 +16,24 @@ export function cleanInput(input: string): string[] {
  * Starts the Pokedex CLI REPL.
  */
 export function startREPL() {
-    const rl = createInterface({
-        input: process.stdin,
-        output: process.stdout,
-        prompt: "Pokedex > "
-    });
+    const state = initState();
 
-    rl.prompt()
-    rl.on("line", (input) => {
+    state.rl.prompt();
+
+    state.rl.on("line", (input: string) => {
         const args = cleanInput(input)
         if (args.length === 0) {
-            rl.prompt();
+            state.rl.prompt();
             return;
         }
-        console.log("Your command was:", args[0])
-        rl.prompt();
-    })
+
+        const command = state.commands[args[0]];
+        if (command === undefined) {
+            console.log("Unknown command");
+        } else {
+            command.callback(state);
+        }
+
+        state.rl.prompt();
+    });
 }
