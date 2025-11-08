@@ -20,7 +20,7 @@ export function startREPL() {
 
     state.rl.prompt();
 
-    state.rl.on("line", (input: string) => {
+    state.rl.on("line", async (input: string) => {
         const args = cleanInput(input)
         if (args.length === 0) {
             state.rl.prompt();
@@ -31,7 +31,7 @@ export function startREPL() {
         if (command === undefined) {
             console.log("Unknown command");
         } else {
-            command.callback(state);
+            await command.callback(state);
         }
 
         state.rl.prompt();
