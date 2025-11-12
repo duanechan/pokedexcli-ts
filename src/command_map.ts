@@ -1,9 +1,8 @@
-import { ShallowLocations } from "./model.js";
 import { State } from "./state.js";
 
 export async function commandMap(state: State) {
     try {
-        const response: ShallowLocations = await state.api.fetchLocations(state.nextLocationsURL);
+        const response = await state.api.fetchLocations(state.nextLocationsURL);
         state.nextLocationsURL = response.next;
         state.prevLocationsURL = response.previous;
 
