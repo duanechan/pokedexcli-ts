@@ -1,4 +1,5 @@
 import { Cache } from "./pokecache.js";
+import { ShallowLocations, Location, Pokemon } from "./model.js";
 
 export class PokeAPI {
     private static readonly baseURL = "https://pokeapi.co/api/v2";
@@ -29,74 +30,33 @@ export class PokeAPI {
         if (data) return data;
 
         const response = await fetch(url, { headers: { Accept: "application/json" } });
-        if (!response.ok) throw new Error(`Failed to fetch: ${response.status}`);
+        if (!response.ok) {
+            if (response.status === 404) {
+                throw new Error(`Location ${locationName} does not exist.`)
+            }
+            throw new Error(`Failed to fetch: ${response.status}`);
+        }
 
         this.cache.add(url, response);
 
         return response.json();
     }
-}
 
-export type ShallowLocations = {
-  count: number
-  next: string
-  previous: any
-  results: Array<{
-    name: string
-    url: string
-  }>
-}
+    async fetchPokemon(pokemonName: string): Promise<Pokemon> {
+        const url = `${PokeAPI.baseURL}/pokemon/${pokemonName}`;
 
+        const data = this.cache.get<Pokemon>(url);
+        if (data) return data;
 
-export type Location = {
-  encounter_method_rates: Array<{
-    encounter_method: {
-      name: string
-      url: string
-    }
-    version_details: Array<{
-      rate: number
-      version: {
-        name: string
-        url: string
-      }
-    }>
-  }>
-  game_index: number
-  id: number
-  location: {
-    name: string
-    url: string
-  }
-  name: string
-  names: Array<{
-    language: {
-      name: string
-      url: string
-    }
-    name: string
-  }>
-  pokemon_encounters: Array<{
-    pokemon: {
-      name: string
-      url: string
-    }
-    version_details: Array<{
-      encounter_details: Array<{
-        chance: number
-        condition_values: Array<any>
-        max_level: number
-        method: {
-          name: string
-          url: string
+        const response = await fetch(url, { headers: { Accept: "application/json" } });
+        if (!response.ok) {
+            if (response.status === 404) {
+                throw new Error(`Pokemon ${pokemonName} does not exist.`)
+            }
+            throw new Error(`Failed to fetch: ${response.status}`);
         }
-        min_level: number
-      }>
-      max_chance: number
-      version: {
-        name: string
-        url: string
-      }
-    }>
-  }>
+        this.cache.add(url, response);
+
+        return response.json();
+    }
 }

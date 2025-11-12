@@ -5,6 +5,7 @@ import { commandMap } from "./command_map.js";
 import { commandMapb } from "./command_mapb.js";
 import { commandExplore } from "./command_explore.js";
 import { commandClear } from "./command_clear.js";
+import { commandCatch } from "./command_catch.js";
 
 /**
  * Returns the pre-defined map of commands in the Pokedex CLI.
@@ -13,6 +14,11 @@ import { commandClear } from "./command_clear.js";
  */
 export function getCommands(): Record<string, CLICommand> {
     return {
+        catch: {
+            name: "catch",
+            description: "Catch a Pokemon",
+            callback: commandCatch,
+        },
         clear: {
             name: "clear",
             description: "Clear Pokedex screen",
